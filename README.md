@@ -14,7 +14,7 @@ Everything here is generic: no project names, people or analysis numbers. Projec
 | [change-coupling](skills/change-coupling/SKILL.md) | The cost of change for software architects: logical dependencies between components mined from change coupling, the coordination they force between people, and how hard each is to break given the Code Health of the coupled code. [Details](#architecture-change-coupling) |
 | [portfolio-overview](skills/portfolio-overview/SKILL.md) | A one-page summary of every project you can access, for technical leaders and managers: what works well, where attention is needed, and how much of the code is AI-optimal, by hotspot Code Health. [Details](#portfolio-overview) |
 | [mcp-safeguard-insights](skills/mcp-safeguard-insights/SKILL.md) | How a project's developers use the local Code Health MCP: safeguard checks, degradations prevented before commit, uplifts, the trend over a year, the most active users and out-of-date installations. [Details](#mcp-safeguard-insights) |
-| [pull-request-safeguards](skills/pull-request-safeguards/SKILL.md) | How Code Health safeguards work on pull requests: how often the review catches an issue, how many findings authors fix rather than ignore or suppress, whether each pull request maintained Code Health, week by week, per developer and per pull request. [Details](#pull-request-safeguards) |
+| [pull-request-safeguards](skills/pull-request-safeguards/SKILL.md) | How Code Health and coverage safeguards work on pull requests: how often the review catches an issue, how many findings authors fix rather than ignore or suppress, whether each pull request maintained Code Health, which passed, failed or ignored the coverage check, week by week, per developer and per pull request. [Details](#pull-request-safeguards) |
 | [new-code-insights](skills/new-code-insights/SKILL.md) | Whether the code added over the last month is healthy and AI-ready: new code per module and package, its median and lowest Code Health, an alert for new technical debt, the share that is AI-optimal, and who to involve. [Details](#new-code-insights) |
 | [contributor-spotlight](skills/contributor-spotlight/SKILL.md) | What one contributor built over the past year: how healthy, AI-optimal and well-tested it is, how it compares with the team on Code Health, coverage and volume, their recent pull requests and Code Health MCP use, and the knowledge they hold. [Details](#contributor-spotlight) |
 
@@ -166,16 +166,18 @@ The data is live product telemetry, so it reflects use as of the moment the repo
 
 ### Pull request safeguards
 
-Shows whether CodeScene's Code Health review of pull requests keeps problems out of the main branch.
+Shows whether CodeScene's Code Health review and coverage check of pull requests keep problems and untested code out of the main branch.
 
 ![Pull request safeguards report](docs/images/pull-request-safeguards.png)
 
-Every pull request gets a Code Health review before it merges. When the review finds a problem, the author can fix it, ignore it and merge anyway, or suppress it as accepted. The report is built from `get_pull_request_safeguard_outcomes`, one row per pull request. It contains:
+Every pull request gets a Code Health review before it merges. When the review finds a problem, the author can fix it, ignore it and merge anyway, or suppress it as accepted. CodeScene's coverage check also compares the test coverage of each pull request's new and changed code with the project's gates. The report is built from `get_pull_request_safeguard_outcomes`, one row per pull request, and `list_pull_request_coverage_checks` and `get_pull_request_coverage_check`. It contains:
 
 - **A summary:** pull requests reviewed, how many had findings, the share of findings fixed, pull requests merged with ignored findings, and the share that maintained Code Health, each compared with the period before.
 - **Week by week:** pull requests by outcome, what happened to their findings, and the pull requests that improved or lowered Code Health.
 - **Developers:** a sortable table of each person's pull requests, their findings detected, fixed, ignored and suppressed, and their pull requests that improved or lowered Code Health. Aliases of one person are merged, and bots are listed apart.
-- **Pull requests to look at:** only those merged with findings left in the code, ignored or suppressed, with the files changed, reviews, Code Health impact and lowest file touched. Plus a table per repository when there are several.
+- **Pull requests to look at:** only those merged with findings left in the code, ignored or suppressed, with the files changed, reviews, Code Health impact, lowest file touched and coverage. Plus a table per repository when there are several.
+- **Test coverage:** the share of pull requests that passed the coverage check, a callout on those that ignored coverage because their build posted no results, checks per week, Code Health and coverage side by side, and the failed checks with their coverage and the files below the gate.
+- **Expand the safeguards:** when the coverage check isn't enabled, or never gets results, what it would add and the steps to turn it on.
 
 A pull request **maintained** Code Health when its change is inside a small stable band, 0.05 by default; only larger changes are called out as **improved** or **declined**. The report never shows the change as a decimal trend.
 

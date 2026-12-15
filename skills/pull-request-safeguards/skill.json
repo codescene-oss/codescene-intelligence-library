@@ -3,14 +3,16 @@
   "version": "1.0.0",
   "min_server_version": "1.0.0",
   "title": "Pull request safeguards report",
-  "summary": "How Code Health safeguards work on a project's pull requests: how often the review catches an issue, how many findings authors fix rather than ignore or suppress, whether each pull request maintained Code Health, the trend week by week, and the same per developer and per pull request.",
+  "summary": "How Code Health and code coverage safeguards work on a project's pull requests: how often the review catches an issue, how many findings authors fix rather than ignore or suppress, whether each pull request maintained Code Health, which passed, failed or ignored the coverage check, the trend week by week, and the same per developer and per pull request. When the coverage check is off, how to turn it on.",
   "audience": [
     "engineering-manager",
     "tech-lead"
   ],
   "mcp_tools": [
     "list_projects",
-    "get_pull_request_safeguard_outcomes"
+    "get_pull_request_safeguard_outcomes",
+    "list_pull_request_coverage_checks",
+    "get_pull_request_coverage_check"
   ],
   "inputs": [
     {

@@ -69,6 +69,32 @@
         }
       }
     },
+    "coverage": {
+      "type": "object",
+      "description": "The code coverage checks of the pull requests in the range. Leave it out only for data from before coverage checks existed; when the project hasn't enabled the check, set enabled to false.",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "False when the project hasn't enabled the PR coverage check. The report then shows how to enable it instead of results."
+        },
+        "checks": {
+          "type": "array",
+          "description": "The latest coverage check of each pull request in the range, one entry each.",
+          "items": {
+            "$ref": "#/$defs/CoverageCheck"
+          }
+        },
+        "previous": {
+          "type": "array",
+          "description": "The coverage checks of the previous range, when `previous` is present.",
+          "items": {
+            "$ref": "#/$defs/CoverageCheck"
+          }
+        }
+      }
+    },
     "bots": {
       "type": "array",
       "description": "Author names that are automation, not people. Their pull requests count in the totals but not in the developer table.",
@@ -224,6 +250,103 @@
         "degradationsLaterFixed": {
           "type": "integer",
           "minimum": 0
+        }
+      }
+    },
+    "CoverageCheck": {
+      "type": "object",
+      "required": [
+        "checkId",
+        "repository",
+        "pullRequest",
+        "checkedAt",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "checkId": {
+          "type": "integer"
+        },
+        "repository": {
+          "type": "string",
+          "description": "Written the same way as PullRequest.repository, so the two can be matched."
+        },
+        "pullRequest": {
+          "type": "string",
+          "description": "The PullRequest.id this check belongs to."
+        },
+        "checkedAt": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "pending",
+            "timeout",
+            "cancelled"
+          ]
+        },
+        "gates": {
+          "type": "array",
+          "description": "The enabled gates of a failed check. Leave it out for other checks.",
+          "items": {
+            "$ref": "#/$defs/CoverageGate"
+          }
+        }
+      }
+    },
+    "CoverageGate": {
+      "type": "object",
+      "required": [
+        "name",
+        "status",
+        "threshold",
+        "measured"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Required coverage, in percent."
+        },
+        "measured": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Measured coverage, in percent."
+        },
+        "files": {
+          "type": "array",
+          "description": "For a failed gate: up to five worst offending files, as the tool reports them.",
+          "items": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "uncovered": {
+                "type": "string",
+                "description": "The uncovered lines, such as 12-15,40."
+              }
+            }
+          }
         }
       }
     }

@@ -25,6 +25,7 @@ The `codescene-intelligence` MCP server answers from CodeScene's latest analysis
 | How active is development? | `get_commit_activity` |
 | What would refactoring buy us? | `estimate_engineering_outcomes` (returns 90% intervals; say which point you show) |
 | Do our pull request safeguards work? | `get_pull_request_safeguard_insights`, `get_pull_request_safeguard_outcomes` |
+| Do pull requests pass the coverage gates? | `list_pull_request_coverage_checks`, `get_pull_request_coverage_check` |
 | Do developers use the local Code Health MCP? | `get_mcp_safeguard_insights`, `get_mcp_adoption` |
 
 ## Reports
@@ -39,7 +40,7 @@ For a full report, call `list_report_skills`, then `get_report_skill` with the s
 | `change-coupling` | Hidden dependencies between components from the commit history, and the coordination they force between people |
 | `portfolio-overview` | A one-page summary of every project the user can access |
 | `mcp-safeguard-insights` | How developers use the local Code Health MCP |
-| `pull-request-safeguards` | How Code Health safeguards work on pull requests |
+| `pull-request-safeguards` | How Code Health and coverage safeguards work on pull requests |
 | `new-code-insights` | Whether last month's new code is healthy and AI-ready |
 | `contributor-spotlight` | What one contributor built over the past year |
 

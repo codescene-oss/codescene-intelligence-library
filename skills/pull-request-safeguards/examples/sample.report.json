@@ -9208,10 +9208,3400 @@
       }
     ]
   },
+  "coverage": {
+    "checks": [
+      {
+        "checkId": 1161,
+        "repository": "billing-service",
+        "pullRequest": "1415",
+        "checkedAt": "2026-03-02",
+        "status": "pass"
+      },
+      {
+        "checkId": 1162,
+        "repository": "billing-service",
+        "pullRequest": "1444",
+        "checkedAt": "2026-03-02",
+        "status": "pass"
+      },
+      {
+        "checkId": 1163,
+        "repository": "billing-service",
+        "pullRequest": "1491",
+        "checkedAt": "2026-03-02",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 80.9,
+            "files": [
+              {
+                "path": "src/billing/TaxRules.java",
+                "uncovered": "287-289"
+              },
+              {
+                "path": "src/billing/InvoiceCalculator.java",
+                "uncovered": "254-257,273-278,316-321"
+              },
+              {
+                "path": "src/billing/LedgerExport.java",
+                "uncovered": "182-188,223-226,258-264"
+              },
+              {
+                "path": "src/payments/RefundHandler.java",
+                "uncovered": "162-168,178-180"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1164,
+        "repository": "web-app",
+        "pullRequest": "1474",
+        "checkedAt": "2026-03-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1165,
+        "repository": "web-app",
+        "pullRequest": "1481",
+        "checkedAt": "2026-03-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1166,
+        "repository": "web-app",
+        "pullRequest": "1532",
+        "checkedAt": "2026-03-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1167,
+        "repository": "web-app",
+        "pullRequest": "1543",
+        "checkedAt": "2026-03-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1168,
+        "repository": "web-app",
+        "pullRequest": "1570",
+        "checkedAt": "2026-03-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1169,
+        "repository": "web-app",
+        "pullRequest": "1574",
+        "checkedAt": "2026-03-03",
+        "status": "timeout"
+      },
+      {
+        "checkId": 1170,
+        "repository": "web-app",
+        "pullRequest": "1586",
+        "checkedAt": "2026-03-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1171,
+        "repository": "web-app",
+        "pullRequest": "1589",
+        "checkedAt": "2026-03-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1172,
+        "repository": "billing-service",
+        "pullRequest": "1411",
+        "checkedAt": "2026-03-04",
+        "status": "pass"
+      },
+      {
+        "checkId": 1173,
+        "repository": "web-app",
+        "pullRequest": "1441",
+        "checkedAt": "2026-03-04",
+        "status": "pass"
+      },
+      {
+        "checkId": 1174,
+        "repository": "web-app",
+        "pullRequest": "1454",
+        "checkedAt": "2026-03-04",
+        "status": "pass"
+      },
+      {
+        "checkId": 1175,
+        "repository": "web-app",
+        "pullRequest": "1464",
+        "checkedAt": "2026-03-04",
+        "status": "pass"
+      },
+      {
+        "checkId": 1176,
+        "repository": "web-app",
+        "pullRequest": "1465",
+        "checkedAt": "2026-03-04",
+        "status": "pass"
+      },
+      {
+        "checkId": 1177,
+        "repository": "web-app",
+        "pullRequest": "1468",
+        "checkedAt": "2026-03-04",
+        "status": "pass"
+      },
+      {
+        "checkId": 1178,
+        "repository": "web-app",
+        "pullRequest": "1504",
+        "checkedAt": "2026-03-04",
+        "status": "timeout"
+      },
+      {
+        "checkId": 1179,
+        "repository": "web-app",
+        "pullRequest": "1510",
+        "checkedAt": "2026-03-04",
+        "status": "pass"
+      },
+      {
+        "checkId": 1180,
+        "repository": "web-app",
+        "pullRequest": "1556",
+        "checkedAt": "2026-03-04",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 69.9,
+            "files": [
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "262,285-286"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "232-234,276-278,313-317"
+              },
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "308-313,353-355"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "219-221,245-247,266"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1181,
+        "repository": "web-app",
+        "pullRequest": "1576",
+        "checkedAt": "2026-03-04",
+        "status": "pass"
+      },
+      {
+        "checkId": 1182,
+        "repository": "web-app",
+        "pullRequest": "1401",
+        "checkedAt": "2026-03-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1183,
+        "repository": "web-app",
+        "pullRequest": "1493",
+        "checkedAt": "2026-03-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1184,
+        "repository": "web-app",
+        "pullRequest": "1519",
+        "checkedAt": "2026-03-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1185,
+        "repository": "billing-service",
+        "pullRequest": "1541",
+        "checkedAt": "2026-03-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1186,
+        "repository": "web-app",
+        "pullRequest": "1547",
+        "checkedAt": "2026-03-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1187,
+        "repository": "web-app",
+        "pullRequest": "1561",
+        "checkedAt": "2026-03-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1188,
+        "repository": "billing-service",
+        "pullRequest": "1565",
+        "checkedAt": "2026-03-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1189,
+        "repository": "web-app",
+        "pullRequest": "1583",
+        "checkedAt": "2026-03-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1190,
+        "repository": "web-app",
+        "pullRequest": "1584",
+        "checkedAt": "2026-03-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1191,
+        "repository": "billing-service",
+        "pullRequest": "1416",
+        "checkedAt": "2026-03-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1192,
+        "repository": "billing-service",
+        "pullRequest": "1418",
+        "checkedAt": "2026-03-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1193,
+        "repository": "web-app",
+        "pullRequest": "1425",
+        "checkedAt": "2026-03-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1194,
+        "repository": "web-app",
+        "pullRequest": "1435",
+        "checkedAt": "2026-03-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1195,
+        "repository": "web-app",
+        "pullRequest": "1445",
+        "checkedAt": "2026-03-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1196,
+        "repository": "billing-service",
+        "pullRequest": "1459",
+        "checkedAt": "2026-03-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1197,
+        "repository": "billing-service",
+        "pullRequest": "1460",
+        "checkedAt": "2026-03-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1198,
+        "repository": "billing-service",
+        "pullRequest": "1466",
+        "checkedAt": "2026-03-06",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 64.9,
+            "files": [
+              {
+                "path": "src/billing/InvoiceCalculator.java",
+                "uncovered": "105,110-114,137-140"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1199,
+        "repository": "web-app",
+        "pullRequest": "1488",
+        "checkedAt": "2026-03-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1200,
+        "repository": "billing-service",
+        "pullRequest": "1490",
+        "checkedAt": "2026-03-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1201,
+        "repository": "web-app",
+        "pullRequest": "1505",
+        "checkedAt": "2026-03-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1202,
+        "repository": "web-app",
+        "pullRequest": "1521",
+        "checkedAt": "2026-03-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1203,
+        "repository": "web-app",
+        "pullRequest": "1539",
+        "checkedAt": "2026-03-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1204,
+        "repository": "web-app",
+        "pullRequest": "1550",
+        "checkedAt": "2026-03-06",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 61.6,
+            "files": [
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "46-52"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1205,
+        "repository": "web-app",
+        "pullRequest": "1567",
+        "checkedAt": "2026-03-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1206,
+        "repository": "web-app",
+        "pullRequest": "1573",
+        "checkedAt": "2026-03-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1207,
+        "repository": "web-app",
+        "pullRequest": "1456",
+        "checkedAt": "2026-03-09",
+        "status": "pass"
+      },
+      {
+        "checkId": 1208,
+        "repository": "web-app",
+        "pullRequest": "1518",
+        "checkedAt": "2026-03-09",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 84.1,
+            "files": [
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "189-191,232-236,244-248"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "100-101"
+              },
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "150-151,171-172,212"
+              },
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "116-119"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1209,
+        "repository": "web-app",
+        "pullRequest": "1536",
+        "checkedAt": "2026-03-09",
+        "status": "pass"
+      },
+      {
+        "checkId": 1210,
+        "repository": "web-app",
+        "pullRequest": "1568",
+        "checkedAt": "2026-03-09",
+        "status": "pass"
+      },
+      {
+        "checkId": 1211,
+        "repository": "billing-service",
+        "pullRequest": "1427",
+        "checkedAt": "2026-03-10",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 38.8,
+            "files": [
+              {
+                "path": "src/billing/TaxRules.java",
+                "uncovered": "169-173,190-193"
+              },
+              {
+                "path": "src/payments/RefundHandler.java",
+                "uncovered": "82-87,101-103,117"
+              },
+              {
+                "path": "src/billing/LedgerExport.java",
+                "uncovered": "59-63"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1212,
+        "repository": "web-app",
+        "pullRequest": "1446",
+        "checkedAt": "2026-03-10",
+        "status": "pass"
+      },
+      {
+        "checkId": 1213,
+        "repository": "billing-service",
+        "pullRequest": "1469",
+        "checkedAt": "2026-03-10",
+        "status": "pass"
+      },
+      {
+        "checkId": 1214,
+        "repository": "web-app",
+        "pullRequest": "1498",
+        "checkedAt": "2026-03-10",
+        "status": "pass"
+      },
+      {
+        "checkId": 1215,
+        "repository": "web-app",
+        "pullRequest": "1512",
+        "checkedAt": "2026-03-10",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 58.6,
+            "files": [
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "50-54,75"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "92-96"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "37-41,48-54,70-73"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1216,
+        "repository": "web-app",
+        "pullRequest": "1566",
+        "checkedAt": "2026-03-10",
+        "status": "pass"
+      },
+      {
+        "checkId": 1217,
+        "repository": "web-app",
+        "pullRequest": "1404",
+        "checkedAt": "2026-03-11",
+        "status": "pass"
+      },
+      {
+        "checkId": 1218,
+        "repository": "web-app",
+        "pullRequest": "1408",
+        "checkedAt": "2026-03-11",
+        "status": "pass"
+      },
+      {
+        "checkId": 1219,
+        "repository": "billing-service",
+        "pullRequest": "1431",
+        "checkedAt": "2026-03-11",
+        "status": "pass"
+      },
+      {
+        "checkId": 1220,
+        "repository": "web-app",
+        "pullRequest": "1483",
+        "checkedAt": "2026-03-11",
+        "status": "pass"
+      },
+      {
+        "checkId": 1221,
+        "repository": "web-app",
+        "pullRequest": "1517",
+        "checkedAt": "2026-03-11",
+        "status": "pass"
+      },
+      {
+        "checkId": 1222,
+        "repository": "web-app",
+        "pullRequest": "1546",
+        "checkedAt": "2026-03-11",
+        "status": "pass"
+      },
+      {
+        "checkId": 1223,
+        "repository": "web-app",
+        "pullRequest": "1555",
+        "checkedAt": "2026-03-11",
+        "status": "pass"
+      },
+      {
+        "checkId": 1224,
+        "repository": "web-app",
+        "pullRequest": "1578",
+        "checkedAt": "2026-03-11",
+        "status": "pass"
+      },
+      {
+        "checkId": 1225,
+        "repository": "web-app",
+        "pullRequest": "1585",
+        "checkedAt": "2026-03-11",
+        "status": "pass"
+      },
+      {
+        "checkId": 1226,
+        "repository": "billing-service",
+        "pullRequest": "1400",
+        "checkedAt": "2026-03-12",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 72.5,
+            "files": [
+              {
+                "path": "src/billing/TaxRules.java",
+                "uncovered": "182-188,228,262"
+              },
+              {
+                "path": "src/billing/LedgerExport.java",
+                "uncovered": "191,221-227"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1227,
+        "repository": "web-app",
+        "pullRequest": "1424",
+        "checkedAt": "2026-03-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1228,
+        "repository": "web-app",
+        "pullRequest": "1458",
+        "checkedAt": "2026-03-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1229,
+        "repository": "web-app",
+        "pullRequest": "1467",
+        "checkedAt": "2026-03-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1230,
+        "repository": "billing-service",
+        "pullRequest": "1482",
+        "checkedAt": "2026-03-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1231,
+        "repository": "web-app",
+        "pullRequest": "1497",
+        "checkedAt": "2026-03-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1232,
+        "repository": "web-app",
+        "pullRequest": "1507",
+        "checkedAt": "2026-03-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1233,
+        "repository": "web-app",
+        "pullRequest": "1525",
+        "checkedAt": "2026-03-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1234,
+        "repository": "web-app",
+        "pullRequest": "1535",
+        "checkedAt": "2026-03-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1235,
+        "repository": "web-app",
+        "pullRequest": "1545",
+        "checkedAt": "2026-03-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1236,
+        "repository": "web-app",
+        "pullRequest": "1552",
+        "checkedAt": "2026-03-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1237,
+        "repository": "web-app",
+        "pullRequest": "1562",
+        "checkedAt": "2026-03-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1238,
+        "repository": "web-app",
+        "pullRequest": "1581",
+        "checkedAt": "2026-03-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1239,
+        "repository": "web-app",
+        "pullRequest": "1588",
+        "checkedAt": "2026-03-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1240,
+        "repository": "web-app",
+        "pullRequest": "1419",
+        "checkedAt": "2026-03-13",
+        "status": "pass"
+      },
+      {
+        "checkId": 1241,
+        "repository": "billing-service",
+        "pullRequest": "1432",
+        "checkedAt": "2026-03-13",
+        "status": "pass"
+      },
+      {
+        "checkId": 1242,
+        "repository": "web-app",
+        "pullRequest": "1437",
+        "checkedAt": "2026-03-13",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 64.7,
+            "files": [
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "297-298,310-313"
+              },
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "79-82,105-109,131-134"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1243,
+        "repository": "billing-service",
+        "pullRequest": "1511",
+        "checkedAt": "2026-03-13",
+        "status": "pass"
+      },
+      {
+        "checkId": 1244,
+        "repository": "billing-service",
+        "pullRequest": "1513",
+        "checkedAt": "2026-03-13",
+        "status": "pass"
+      },
+      {
+        "checkId": 1245,
+        "repository": "web-app",
+        "pullRequest": "1522",
+        "checkedAt": "2026-03-13",
+        "status": "pass"
+      },
+      {
+        "checkId": 1246,
+        "repository": "web-app",
+        "pullRequest": "1523",
+        "checkedAt": "2026-03-13",
+        "status": "pass"
+      },
+      {
+        "checkId": 1247,
+        "repository": "web-app",
+        "pullRequest": "1537",
+        "checkedAt": "2026-03-13",
+        "status": "pass"
+      },
+      {
+        "checkId": 1248,
+        "repository": "billing-service",
+        "pullRequest": "1542",
+        "checkedAt": "2026-03-13",
+        "status": "pass"
+      },
+      {
+        "checkId": 1249,
+        "repository": "billing-service",
+        "pullRequest": "1560",
+        "checkedAt": "2026-03-13",
+        "status": "pass"
+      },
+      {
+        "checkId": 1250,
+        "repository": "web-app",
+        "pullRequest": "1571",
+        "checkedAt": "2026-03-13",
+        "status": "pass"
+      },
+      {
+        "checkId": 1251,
+        "repository": "web-app",
+        "pullRequest": "1579",
+        "checkedAt": "2026-03-13",
+        "status": "pass"
+      },
+      {
+        "checkId": 1252,
+        "repository": "web-app",
+        "pullRequest": "1448",
+        "checkedAt": "2026-03-16",
+        "status": "pass"
+      },
+      {
+        "checkId": 1253,
+        "repository": "web-app",
+        "pullRequest": "1463",
+        "checkedAt": "2026-03-16",
+        "status": "pass"
+      },
+      {
+        "checkId": 1254,
+        "repository": "web-app",
+        "pullRequest": "1470",
+        "checkedAt": "2026-03-16",
+        "status": "pass"
+      },
+      {
+        "checkId": 1255,
+        "repository": "billing-service",
+        "pullRequest": "1503",
+        "checkedAt": "2026-03-16",
+        "status": "pass"
+      },
+      {
+        "checkId": 1256,
+        "repository": "web-app",
+        "pullRequest": "1515",
+        "checkedAt": "2026-03-16",
+        "status": "pass"
+      },
+      {
+        "checkId": 1257,
+        "repository": "billing-service",
+        "pullRequest": "1520",
+        "checkedAt": "2026-03-16",
+        "status": "pass"
+      },
+      {
+        "checkId": 1258,
+        "repository": "billing-service",
+        "pullRequest": "1420",
+        "checkedAt": "2026-03-17",
+        "status": "pass"
+      },
+      {
+        "checkId": 1259,
+        "repository": "web-app",
+        "pullRequest": "1428",
+        "checkedAt": "2026-03-17",
+        "status": "pass"
+      },
+      {
+        "checkId": 1260,
+        "repository": "billing-service",
+        "pullRequest": "1429",
+        "checkedAt": "2026-03-17",
+        "status": "pass"
+      },
+      {
+        "checkId": 1261,
+        "repository": "web-app",
+        "pullRequest": "1438",
+        "checkedAt": "2026-03-17",
+        "status": "pass"
+      },
+      {
+        "checkId": 1262,
+        "repository": "billing-service",
+        "pullRequest": "1440",
+        "checkedAt": "2026-03-17",
+        "status": "pass"
+      },
+      {
+        "checkId": 1263,
+        "repository": "web-app",
+        "pullRequest": "1443",
+        "checkedAt": "2026-03-17",
+        "status": "pass"
+      },
+      {
+        "checkId": 1264,
+        "repository": "web-app",
+        "pullRequest": "1461",
+        "checkedAt": "2026-03-17",
+        "status": "pass"
+      },
+      {
+        "checkId": 1265,
+        "repository": "web-app",
+        "pullRequest": "1475",
+        "checkedAt": "2026-03-17",
+        "status": "pass"
+      },
+      {
+        "checkId": 1266,
+        "repository": "web-app",
+        "pullRequest": "1499",
+        "checkedAt": "2026-03-17",
+        "status": "pass"
+      },
+      {
+        "checkId": 1267,
+        "repository": "web-app",
+        "pullRequest": "1506",
+        "checkedAt": "2026-03-17",
+        "status": "pass"
+      },
+      {
+        "checkId": 1268,
+        "repository": "web-app",
+        "pullRequest": "1538",
+        "checkedAt": "2026-03-17",
+        "status": "pass"
+      },
+      {
+        "checkId": 1269,
+        "repository": "billing-service",
+        "pullRequest": "1422",
+        "checkedAt": "2026-03-18",
+        "status": "pass"
+      },
+      {
+        "checkId": 1270,
+        "repository": "web-app",
+        "pullRequest": "1430",
+        "checkedAt": "2026-03-18",
+        "status": "pass"
+      },
+      {
+        "checkId": 1271,
+        "repository": "web-app",
+        "pullRequest": "1433",
+        "checkedAt": "2026-03-18",
+        "status": "pass"
+      },
+      {
+        "checkId": 1272,
+        "repository": "web-app",
+        "pullRequest": "1462",
+        "checkedAt": "2026-03-18",
+        "status": "pass"
+      },
+      {
+        "checkId": 1273,
+        "repository": "web-app",
+        "pullRequest": "1473",
+        "checkedAt": "2026-03-18",
+        "status": "pass"
+      },
+      {
+        "checkId": 1274,
+        "repository": "billing-service",
+        "pullRequest": "1484",
+        "checkedAt": "2026-03-18",
+        "status": "pass"
+      },
+      {
+        "checkId": 1275,
+        "repository": "web-app",
+        "pullRequest": "1402",
+        "checkedAt": "2026-03-19",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 87.1,
+            "files": [
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "111-113,124-130,163"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "279-284,298-301"
+              },
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "119-125"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "184-189,219-224"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1276,
+        "repository": "web-app",
+        "pullRequest": "1406",
+        "checkedAt": "2026-03-19",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 82.1,
+            "files": [
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "32-33,78-83,106-107"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "62-68,113-118"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "71-76,100"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1277,
+        "repository": "web-app",
+        "pullRequest": "1407",
+        "checkedAt": "2026-03-19",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 54.4,
+            "files": [
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "245-249"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1278,
+        "repository": "web-app",
+        "pullRequest": "1421",
+        "checkedAt": "2026-03-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1279,
+        "repository": "web-app",
+        "pullRequest": "1426",
+        "checkedAt": "2026-03-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1280,
+        "repository": "billing-service",
+        "pullRequest": "1436",
+        "checkedAt": "2026-03-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1281,
+        "repository": "web-app",
+        "pullRequest": "1447",
+        "checkedAt": "2026-03-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1282,
+        "repository": "web-app",
+        "pullRequest": "1451",
+        "checkedAt": "2026-03-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1283,
+        "repository": "billing-service",
+        "pullRequest": "1457",
+        "checkedAt": "2026-03-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1284,
+        "repository": "web-app",
+        "pullRequest": "1471",
+        "checkedAt": "2026-03-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1285,
+        "repository": "web-app",
+        "pullRequest": "1514",
+        "checkedAt": "2026-03-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1286,
+        "repository": "billing-service",
+        "pullRequest": "1531",
+        "checkedAt": "2026-03-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1287,
+        "repository": "web-app",
+        "pullRequest": "1554",
+        "checkedAt": "2026-03-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1288,
+        "repository": "web-app",
+        "pullRequest": "1575",
+        "checkedAt": "2026-03-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1289,
+        "repository": "web-app",
+        "pullRequest": "1577",
+        "checkedAt": "2026-03-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1290,
+        "repository": "web-app",
+        "pullRequest": "1403",
+        "checkedAt": "2026-03-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1291,
+        "repository": "web-app",
+        "pullRequest": "1439",
+        "checkedAt": "2026-03-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1292,
+        "repository": "web-app",
+        "pullRequest": "1485",
+        "checkedAt": "2026-03-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1293,
+        "repository": "billing-service",
+        "pullRequest": "1486",
+        "checkedAt": "2026-03-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1294,
+        "repository": "web-app",
+        "pullRequest": "1533",
+        "checkedAt": "2026-03-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1295,
+        "repository": "web-app",
+        "pullRequest": "1534",
+        "checkedAt": "2026-03-20",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 72.3,
+            "files": [
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "255-258,293"
+              },
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "167-169,210-212"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "186-188"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1296,
+        "repository": "web-app",
+        "pullRequest": "1580",
+        "checkedAt": "2026-03-20",
+        "status": "timeout"
+      },
+      {
+        "checkId": 1297,
+        "repository": "web-app",
+        "pullRequest": "1405",
+        "checkedAt": "2026-03-23",
+        "status": "pass"
+      },
+      {
+        "checkId": 1298,
+        "repository": "web-app",
+        "pullRequest": "1413",
+        "checkedAt": "2026-03-23",
+        "status": "pass"
+      },
+      {
+        "checkId": 1299,
+        "repository": "billing-service",
+        "pullRequest": "1414",
+        "checkedAt": "2026-03-23",
+        "status": "pass"
+      },
+      {
+        "checkId": 1300,
+        "repository": "web-app",
+        "pullRequest": "1476",
+        "checkedAt": "2026-03-23",
+        "status": "pass"
+      },
+      {
+        "checkId": 1301,
+        "repository": "web-app",
+        "pullRequest": "1494",
+        "checkedAt": "2026-03-23",
+        "status": "pass"
+      },
+      {
+        "checkId": 1302,
+        "repository": "web-app",
+        "pullRequest": "1500",
+        "checkedAt": "2026-03-23",
+        "status": "pass"
+      },
+      {
+        "checkId": 1303,
+        "repository": "billing-service",
+        "pullRequest": "1572",
+        "checkedAt": "2026-03-23",
+        "status": "pass"
+      },
+      {
+        "checkId": 1304,
+        "repository": "web-app",
+        "pullRequest": "1412",
+        "checkedAt": "2026-03-24",
+        "status": "pass"
+      },
+      {
+        "checkId": 1305,
+        "repository": "web-app",
+        "pullRequest": "1455",
+        "checkedAt": "2026-03-24",
+        "status": "pass"
+      },
+      {
+        "checkId": 1306,
+        "repository": "web-app",
+        "pullRequest": "1477",
+        "checkedAt": "2026-03-24",
+        "status": "pass"
+      },
+      {
+        "checkId": 1307,
+        "repository": "billing-service",
+        "pullRequest": "1489",
+        "checkedAt": "2026-03-24",
+        "status": "pass"
+      },
+      {
+        "checkId": 1308,
+        "repository": "web-app",
+        "pullRequest": "1492",
+        "checkedAt": "2026-03-24",
+        "status": "pass"
+      },
+      {
+        "checkId": 1309,
+        "repository": "billing-service",
+        "pullRequest": "1544",
+        "checkedAt": "2026-03-24",
+        "status": "pass"
+      },
+      {
+        "checkId": 1310,
+        "repository": "billing-service",
+        "pullRequest": "1559",
+        "checkedAt": "2026-03-24",
+        "status": "pass"
+      },
+      {
+        "checkId": 1311,
+        "repository": "billing-service",
+        "pullRequest": "1563",
+        "checkedAt": "2026-03-24",
+        "status": "pass"
+      },
+      {
+        "checkId": 1312,
+        "repository": "billing-service",
+        "pullRequest": "1587",
+        "checkedAt": "2026-03-24",
+        "status": "pass"
+      },
+      {
+        "checkId": 1313,
+        "repository": "web-app",
+        "pullRequest": "1409",
+        "checkedAt": "2026-03-25",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 51.7,
+            "files": [
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "272-274"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1314,
+        "repository": "web-app",
+        "pullRequest": "1478",
+        "checkedAt": "2026-03-25",
+        "status": "pass"
+      },
+      {
+        "checkId": 1315,
+        "repository": "web-app",
+        "pullRequest": "1495",
+        "checkedAt": "2026-03-25",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 44.5,
+            "files": [
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "100-104,141-143,158-160"
+              },
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "277-283,295-298"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "62-68"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1316,
+        "repository": "web-app",
+        "pullRequest": "1553",
+        "checkedAt": "2026-03-25",
+        "status": "pass"
+      },
+      {
+        "checkId": 1317,
+        "repository": "web-app",
+        "pullRequest": "1410",
+        "checkedAt": "2026-03-26",
+        "status": "pass"
+      },
+      {
+        "checkId": 1318,
+        "repository": "billing-service",
+        "pullRequest": "1450",
+        "checkedAt": "2026-03-26",
+        "status": "pass"
+      },
+      {
+        "checkId": 1319,
+        "repository": "web-app",
+        "pullRequest": "1452",
+        "checkedAt": "2026-03-26",
+        "status": "pass"
+      },
+      {
+        "checkId": 1320,
+        "repository": "web-app",
+        "pullRequest": "1453",
+        "checkedAt": "2026-03-26",
+        "status": "pass"
+      },
+      {
+        "checkId": 1321,
+        "repository": "web-app",
+        "pullRequest": "1496",
+        "checkedAt": "2026-03-26",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 54.9,
+            "files": [
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "168-174,219-221,232-237"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "130-134,174-176"
+              },
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "127-132,166-171,195-200"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "227"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1322,
+        "repository": "web-app",
+        "pullRequest": "1501",
+        "checkedAt": "2026-03-26",
+        "status": "pass"
+      },
+      {
+        "checkId": 1323,
+        "repository": "web-app",
+        "pullRequest": "1508",
+        "checkedAt": "2026-03-26",
+        "status": "pass"
+      },
+      {
+        "checkId": 1324,
+        "repository": "web-app",
+        "pullRequest": "1524",
+        "checkedAt": "2026-03-26",
+        "status": "pass"
+      },
+      {
+        "checkId": 1325,
+        "repository": "web-app",
+        "pullRequest": "1530",
+        "checkedAt": "2026-03-26",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 55.0,
+            "files": [
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "323-328,342-345"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "99-102,124"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1326,
+        "repository": "web-app",
+        "pullRequest": "1540",
+        "checkedAt": "2026-03-26",
+        "status": "pass"
+      },
+      {
+        "checkId": 1327,
+        "repository": "web-app",
+        "pullRequest": "1549",
+        "checkedAt": "2026-03-26",
+        "status": "pass"
+      },
+      {
+        "checkId": 1328,
+        "repository": "web-app",
+        "pullRequest": "1557",
+        "checkedAt": "2026-03-26",
+        "status": "pass"
+      },
+      {
+        "checkId": 1329,
+        "repository": "web-app",
+        "pullRequest": "1569",
+        "checkedAt": "2026-03-26",
+        "status": "pass"
+      },
+      {
+        "checkId": 1330,
+        "repository": "web-app",
+        "pullRequest": "1417",
+        "checkedAt": "2026-03-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1331,
+        "repository": "billing-service",
+        "pullRequest": "1423",
+        "checkedAt": "2026-03-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1332,
+        "repository": "web-app",
+        "pullRequest": "1434",
+        "checkedAt": "2026-03-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1333,
+        "repository": "web-app",
+        "pullRequest": "1480",
+        "checkedAt": "2026-03-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1334,
+        "repository": "billing-service",
+        "pullRequest": "1487",
+        "checkedAt": "2026-03-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1335,
+        "repository": "billing-service",
+        "pullRequest": "1526",
+        "checkedAt": "2026-03-27",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 40.0,
+            "files": [
+              {
+                "path": "src/billing/LedgerExport.java",
+                "uncovered": "158-162,168,194-195"
+              },
+              {
+                "path": "src/billing/InvoiceCalculator.java",
+                "uncovered": "87,127-128,170-171"
+              },
+              {
+                "path": "src/payments/RefundHandler.java",
+                "uncovered": "138-144,187"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1336,
+        "repository": "web-app",
+        "pullRequest": "1527",
+        "checkedAt": "2026-03-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1337,
+        "repository": "web-app",
+        "pullRequest": "1529",
+        "checkedAt": "2026-03-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1338,
+        "repository": "web-app",
+        "pullRequest": "1442",
+        "checkedAt": "2026-03-30",
+        "status": "pass"
+      },
+      {
+        "checkId": 1339,
+        "repository": "web-app",
+        "pullRequest": "1449",
+        "checkedAt": "2026-03-30",
+        "status": "pass"
+      },
+      {
+        "checkId": 1340,
+        "repository": "web-app",
+        "pullRequest": "1479",
+        "checkedAt": "2026-03-30",
+        "status": "pass"
+      },
+      {
+        "checkId": 1341,
+        "repository": "web-app",
+        "pullRequest": "1548",
+        "checkedAt": "2026-03-30",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 35.8,
+            "files": [
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "151,167-169,177-178"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1342,
+        "repository": "web-app",
+        "pullRequest": "1551",
+        "checkedAt": "2026-03-30",
+        "status": "pass"
+      },
+      {
+        "checkId": 1343,
+        "repository": "web-app",
+        "pullRequest": "1564",
+        "checkedAt": "2026-03-30",
+        "status": "pass"
+      },
+      {
+        "checkId": 1344,
+        "repository": "web-app",
+        "pullRequest": "1472",
+        "checkedAt": "2026-03-31",
+        "status": "pass"
+      },
+      {
+        "checkId": 1345,
+        "repository": "web-app",
+        "pullRequest": "1502",
+        "checkedAt": "2026-03-31",
+        "status": "pass"
+      },
+      {
+        "checkId": 1346,
+        "repository": "web-app",
+        "pullRequest": "1509",
+        "checkedAt": "2026-03-31",
+        "status": "pass"
+      },
+      {
+        "checkId": 1347,
+        "repository": "billing-service",
+        "pullRequest": "1516",
+        "checkedAt": "2026-03-31",
+        "status": "pass"
+      },
+      {
+        "checkId": 1348,
+        "repository": "billing-service",
+        "pullRequest": "1528",
+        "checkedAt": "2026-03-31",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 77.3,
+            "files": [
+              {
+                "path": "src/billing/InvoiceCalculator.java",
+                "uncovered": "305-310,316"
+              },
+              {
+                "path": "src/billing/TaxRules.java",
+                "uncovered": "282-287,298-301"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1349,
+        "repository": "web-app",
+        "pullRequest": "1558",
+        "checkedAt": "2026-03-31",
+        "status": "pass"
+      },
+      {
+        "checkId": 1350,
+        "repository": "web-app",
+        "pullRequest": "1582",
+        "checkedAt": "2026-03-31",
+        "status": "pass"
+      },
+      {
+        "checkId": 1351,
+        "repository": "web-app",
+        "pullRequest": "1590",
+        "checkedAt": "2026-03-31",
+        "status": "pass"
+      },
+      {
+        "checkId": 1352,
+        "repository": "web-app",
+        "pullRequest": "1591",
+        "checkedAt": "2026-03-31",
+        "status": "pass"
+      },
+      {
+        "checkId": 1353,
+        "repository": "web-app",
+        "pullRequest": "1592",
+        "checkedAt": "2026-03-31",
+        "status": "pass"
+      }
+    ],
+    "previous": [
+      {
+        "checkId": 1001,
+        "repository": "web-app",
+        "pullRequest": "1243",
+        "checkedAt": "2026-01-29",
+        "status": "pass"
+      },
+      {
+        "checkId": 1002,
+        "repository": "billing-service",
+        "pullRequest": "1248",
+        "checkedAt": "2026-01-29",
+        "status": "timeout"
+      },
+      {
+        "checkId": 1003,
+        "repository": "web-app",
+        "pullRequest": "1278",
+        "checkedAt": "2026-01-29",
+        "status": "pass"
+      },
+      {
+        "checkId": 1004,
+        "repository": "web-app",
+        "pullRequest": "1284",
+        "checkedAt": "2026-01-29",
+        "status": "pass"
+      },
+      {
+        "checkId": 1005,
+        "repository": "web-app",
+        "pullRequest": "1345",
+        "checkedAt": "2026-01-29",
+        "status": "pass"
+      },
+      {
+        "checkId": 1006,
+        "repository": "web-app",
+        "pullRequest": "1366",
+        "checkedAt": "2026-01-29",
+        "status": "pass"
+      },
+      {
+        "checkId": 1007,
+        "repository": "web-app",
+        "pullRequest": "1371",
+        "checkedAt": "2026-01-29",
+        "status": "pass"
+      },
+      {
+        "checkId": 1008,
+        "repository": "web-app",
+        "pullRequest": "1381",
+        "checkedAt": "2026-01-29",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 47.6,
+            "files": [
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "35-40,79-82,101-104"
+              },
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "162-167"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "243-244,262-268"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "187-190"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1009,
+        "repository": "web-app",
+        "pullRequest": "1396",
+        "checkedAt": "2026-01-29",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 64.0,
+            "files": [
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "238-240"
+              },
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "207-212,221,240-246"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "172-178"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1010,
+        "repository": "billing-service",
+        "pullRequest": "1247",
+        "checkedAt": "2026-01-30",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 43.8,
+            "files": [
+              {
+                "path": "src/payments/RefundHandler.java",
+                "uncovered": "208-213"
+              },
+              {
+                "path": "src/billing/TaxRules.java",
+                "uncovered": "86-87,126-131,151-152"
+              },
+              {
+                "path": "src/billing/LedgerExport.java",
+                "uncovered": "263-268,308-309"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1011,
+        "repository": "web-app",
+        "pullRequest": "1362",
+        "checkedAt": "2026-01-30",
+        "status": "pass"
+      },
+      {
+        "checkId": 1012,
+        "repository": "web-app",
+        "pullRequest": "1363",
+        "checkedAt": "2026-01-30",
+        "status": "pass"
+      },
+      {
+        "checkId": 1013,
+        "repository": "web-app",
+        "pullRequest": "1377",
+        "checkedAt": "2026-01-30",
+        "status": "pass"
+      },
+      {
+        "checkId": 1014,
+        "repository": "web-app",
+        "pullRequest": "1259",
+        "checkedAt": "2026-02-02",
+        "status": "pass"
+      },
+      {
+        "checkId": 1015,
+        "repository": "billing-service",
+        "pullRequest": "1289",
+        "checkedAt": "2026-02-02",
+        "status": "timeout"
+      },
+      {
+        "checkId": 1016,
+        "repository": "web-app",
+        "pullRequest": "1347",
+        "checkedAt": "2026-02-02",
+        "status": "pass"
+      },
+      {
+        "checkId": 1017,
+        "repository": "web-app",
+        "pullRequest": "1359",
+        "checkedAt": "2026-02-02",
+        "status": "pass"
+      },
+      {
+        "checkId": 1018,
+        "repository": "billing-service",
+        "pullRequest": "1399",
+        "checkedAt": "2026-02-02",
+        "status": "pass"
+      },
+      {
+        "checkId": 1019,
+        "repository": "web-app",
+        "pullRequest": "1245",
+        "checkedAt": "2026-02-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1020,
+        "repository": "web-app",
+        "pullRequest": "1263",
+        "checkedAt": "2026-02-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1021,
+        "repository": "web-app",
+        "pullRequest": "1274",
+        "checkedAt": "2026-02-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1022,
+        "repository": "web-app",
+        "pullRequest": "1288",
+        "checkedAt": "2026-02-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1023,
+        "repository": "web-app",
+        "pullRequest": "1293",
+        "checkedAt": "2026-02-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1024,
+        "repository": "web-app",
+        "pullRequest": "1354",
+        "checkedAt": "2026-02-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1025,
+        "repository": "web-app",
+        "pullRequest": "1360",
+        "checkedAt": "2026-02-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1026,
+        "repository": "billing-service",
+        "pullRequest": "1394",
+        "checkedAt": "2026-02-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1027,
+        "repository": "web-app",
+        "pullRequest": "1398",
+        "checkedAt": "2026-02-03",
+        "status": "pass"
+      },
+      {
+        "checkId": 1028,
+        "repository": "web-app",
+        "pullRequest": "1264",
+        "checkedAt": "2026-02-04",
+        "status": "pass"
+      },
+      {
+        "checkId": 1029,
+        "repository": "web-app",
+        "pullRequest": "1302",
+        "checkedAt": "2026-02-04",
+        "status": "pass"
+      },
+      {
+        "checkId": 1030,
+        "repository": "web-app",
+        "pullRequest": "1307",
+        "checkedAt": "2026-02-04",
+        "status": "pass"
+      },
+      {
+        "checkId": 1031,
+        "repository": "billing-service",
+        "pullRequest": "1310",
+        "checkedAt": "2026-02-04",
+        "status": "pass"
+      },
+      {
+        "checkId": 1032,
+        "repository": "web-app",
+        "pullRequest": "1338",
+        "checkedAt": "2026-02-04",
+        "status": "pass"
+      },
+      {
+        "checkId": 1033,
+        "repository": "web-app",
+        "pullRequest": "1343",
+        "checkedAt": "2026-02-04",
+        "status": "pass"
+      },
+      {
+        "checkId": 1034,
+        "repository": "web-app",
+        "pullRequest": "1349",
+        "checkedAt": "2026-02-04",
+        "status": "pass"
+      },
+      {
+        "checkId": 1035,
+        "repository": "web-app",
+        "pullRequest": "1242",
+        "checkedAt": "2026-02-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1036,
+        "repository": "web-app",
+        "pullRequest": "1253",
+        "checkedAt": "2026-02-05",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 43.3,
+            "files": [
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "118-122,131-134,163-167"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1037,
+        "repository": "web-app",
+        "pullRequest": "1262",
+        "checkedAt": "2026-02-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1038,
+        "repository": "web-app",
+        "pullRequest": "1279",
+        "checkedAt": "2026-02-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1039,
+        "repository": "web-app",
+        "pullRequest": "1280",
+        "checkedAt": "2026-02-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1040,
+        "repository": "web-app",
+        "pullRequest": "1298",
+        "checkedAt": "2026-02-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1041,
+        "repository": "web-app",
+        "pullRequest": "1329",
+        "checkedAt": "2026-02-05",
+        "status": "timeout"
+      },
+      {
+        "checkId": 1042,
+        "repository": "web-app",
+        "pullRequest": "1341",
+        "checkedAt": "2026-02-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1043,
+        "repository": "web-app",
+        "pullRequest": "1391",
+        "checkedAt": "2026-02-05",
+        "status": "pass"
+      },
+      {
+        "checkId": 1044,
+        "repository": "web-app",
+        "pullRequest": "1240",
+        "checkedAt": "2026-02-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1045,
+        "repository": "web-app",
+        "pullRequest": "1249",
+        "checkedAt": "2026-02-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1046,
+        "repository": "web-app",
+        "pullRequest": "1255",
+        "checkedAt": "2026-02-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1047,
+        "repository": "billing-service",
+        "pullRequest": "1257",
+        "checkedAt": "2026-02-06",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 87.5,
+            "files": [
+              {
+                "path": "src/billing/LedgerExport.java",
+                "uncovered": "107-113,158-160,205-209"
+              },
+              {
+                "path": "src/payments/RefundHandler.java",
+                "uncovered": "134-140"
+              },
+              {
+                "path": "src/billing/InvoiceCalculator.java",
+                "uncovered": "125,168-170,206"
+              },
+              {
+                "path": "src/billing/TaxRules.java",
+                "uncovered": "86-87,95-96"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1048,
+        "repository": "web-app",
+        "pullRequest": "1258",
+        "checkedAt": "2026-02-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1049,
+        "repository": "billing-service",
+        "pullRequest": "1287",
+        "checkedAt": "2026-02-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1050,
+        "repository": "web-app",
+        "pullRequest": "1297",
+        "checkedAt": "2026-02-06",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 70.6,
+            "files": [
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "307-311"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "260-266"
+              },
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "131-134,162-165,203-206"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "85"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1051,
+        "repository": "web-app",
+        "pullRequest": "1311",
+        "checkedAt": "2026-02-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1052,
+        "repository": "web-app",
+        "pullRequest": "1326",
+        "checkedAt": "2026-02-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1053,
+        "repository": "billing-service",
+        "pullRequest": "1339",
+        "checkedAt": "2026-02-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1054,
+        "repository": "billing-service",
+        "pullRequest": "1353",
+        "checkedAt": "2026-02-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1055,
+        "repository": "web-app",
+        "pullRequest": "1386",
+        "checkedAt": "2026-02-06",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 38.6,
+            "files": [
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "30-34,54-56"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1056,
+        "repository": "web-app",
+        "pullRequest": "1389",
+        "checkedAt": "2026-02-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1057,
+        "repository": "billing-service",
+        "pullRequest": "1395",
+        "checkedAt": "2026-02-06",
+        "status": "pass"
+      },
+      {
+        "checkId": 1058,
+        "repository": "web-app",
+        "pullRequest": "1277",
+        "checkedAt": "2026-02-09",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 40.1,
+            "files": [
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "257-260,294-300"
+              },
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "43,73-78,104-110"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "77-78"
+              },
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "292-295,311-313"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1059,
+        "repository": "web-app",
+        "pullRequest": "1290",
+        "checkedAt": "2026-02-09",
+        "status": "pass"
+      },
+      {
+        "checkId": 1060,
+        "repository": "web-app",
+        "pullRequest": "1291",
+        "checkedAt": "2026-02-09",
+        "status": "pass"
+      },
+      {
+        "checkId": 1061,
+        "repository": "billing-service",
+        "pullRequest": "1332",
+        "checkedAt": "2026-02-09",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 70.2,
+            "files": [
+              {
+                "path": "src/billing/InvoiceCalculator.java",
+                "uncovered": "291-297"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1062,
+        "repository": "billing-service",
+        "pullRequest": "1346",
+        "checkedAt": "2026-02-09",
+        "status": "pass"
+      },
+      {
+        "checkId": 1063,
+        "repository": "web-app",
+        "pullRequest": "1379",
+        "checkedAt": "2026-02-09",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 43.9,
+            "files": [
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "27-33,67-69"
+              },
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "261-266,302-303,320-322"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "158-163"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "307"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1064,
+        "repository": "billing-service",
+        "pullRequest": "1251",
+        "checkedAt": "2026-02-10",
+        "status": "timeout"
+      },
+      {
+        "checkId": 1065,
+        "repository": "billing-service",
+        "pullRequest": "1348",
+        "checkedAt": "2026-02-10",
+        "status": "pass"
+      },
+      {
+        "checkId": 1066,
+        "repository": "web-app",
+        "pullRequest": "1267",
+        "checkedAt": "2026-02-11",
+        "status": "pass"
+      },
+      {
+        "checkId": 1067,
+        "repository": "web-app",
+        "pullRequest": "1303",
+        "checkedAt": "2026-02-11",
+        "status": "pass"
+      },
+      {
+        "checkId": 1068,
+        "repository": "web-app",
+        "pullRequest": "1308",
+        "checkedAt": "2026-02-11",
+        "status": "timeout"
+      },
+      {
+        "checkId": 1069,
+        "repository": "web-app",
+        "pullRequest": "1335",
+        "checkedAt": "2026-02-11",
+        "status": "pass"
+      },
+      {
+        "checkId": 1070,
+        "repository": "web-app",
+        "pullRequest": "1390",
+        "checkedAt": "2026-02-11",
+        "status": "pass"
+      },
+      {
+        "checkId": 1071,
+        "repository": "billing-service",
+        "pullRequest": "1266",
+        "checkedAt": "2026-02-12",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 56.8,
+            "files": [
+              {
+                "path": "src/billing/LedgerExport.java",
+                "uncovered": "174,218,249-254"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1072,
+        "repository": "web-app",
+        "pullRequest": "1269",
+        "checkedAt": "2026-02-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1073,
+        "repository": "billing-service",
+        "pullRequest": "1299",
+        "checkedAt": "2026-02-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1074,
+        "repository": "web-app",
+        "pullRequest": "1312",
+        "checkedAt": "2026-02-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1075,
+        "repository": "web-app",
+        "pullRequest": "1337",
+        "checkedAt": "2026-02-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1076,
+        "repository": "web-app",
+        "pullRequest": "1340",
+        "checkedAt": "2026-02-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1077,
+        "repository": "web-app",
+        "pullRequest": "1356",
+        "checkedAt": "2026-02-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1078,
+        "repository": "web-app",
+        "pullRequest": "1372",
+        "checkedAt": "2026-02-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1079,
+        "repository": "billing-service",
+        "pullRequest": "1376",
+        "checkedAt": "2026-02-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1080,
+        "repository": "web-app",
+        "pullRequest": "1380",
+        "checkedAt": "2026-02-12",
+        "status": "pass"
+      },
+      {
+        "checkId": 1081,
+        "repository": "web-app",
+        "pullRequest": "1268",
+        "checkedAt": "2026-02-13",
+        "status": "pass"
+      },
+      {
+        "checkId": 1082,
+        "repository": "billing-service",
+        "pullRequest": "1321",
+        "checkedAt": "2026-02-13",
+        "status": "pass"
+      },
+      {
+        "checkId": 1083,
+        "repository": "web-app",
+        "pullRequest": "1327",
+        "checkedAt": "2026-02-13",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 42.2,
+            "files": [
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "203-205"
+              },
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "183-189"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "307-311,349,389-391"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "79"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1084,
+        "repository": "web-app",
+        "pullRequest": "1330",
+        "checkedAt": "2026-02-13",
+        "status": "pass"
+      },
+      {
+        "checkId": 1085,
+        "repository": "web-app",
+        "pullRequest": "1334",
+        "checkedAt": "2026-02-13",
+        "status": "pass"
+      },
+      {
+        "checkId": 1086,
+        "repository": "web-app",
+        "pullRequest": "1364",
+        "checkedAt": "2026-02-13",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 46.0,
+            "files": [
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "176-178,186,231-234"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "151-153"
+              },
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "92-93,126-130,162-166"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1087,
+        "repository": "web-app",
+        "pullRequest": "1373",
+        "checkedAt": "2026-02-13",
+        "status": "timeout"
+      },
+      {
+        "checkId": 1088,
+        "repository": "web-app",
+        "pullRequest": "1374",
+        "checkedAt": "2026-02-13",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 66.5,
+            "files": [
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "93,117-119"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "43-48,68-73"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1089,
+        "repository": "web-app",
+        "pullRequest": "1393",
+        "checkedAt": "2026-02-13",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 82.6,
+            "files": [
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "43-49"
+              },
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "235-237,252-258,269-272"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "43-44,78-80"
+              },
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "180"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1090,
+        "repository": "web-app",
+        "pullRequest": "1246",
+        "checkedAt": "2026-02-16",
+        "status": "pass"
+      },
+      {
+        "checkId": 1091,
+        "repository": "billing-service",
+        "pullRequest": "1252",
+        "checkedAt": "2026-02-16",
+        "status": "pass"
+      },
+      {
+        "checkId": 1092,
+        "repository": "web-app",
+        "pullRequest": "1271",
+        "checkedAt": "2026-02-16",
+        "status": "pass"
+      },
+      {
+        "checkId": 1093,
+        "repository": "web-app",
+        "pullRequest": "1295",
+        "checkedAt": "2026-02-16",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 71.7,
+            "files": [
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "285,306-307"
+              },
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "151-155"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "252-255,298-302"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1094,
+        "repository": "web-app",
+        "pullRequest": "1301",
+        "checkedAt": "2026-02-16",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 73.3,
+            "files": [
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "44-49,66-68,100"
+              },
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "199-204,216-221,245-249"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1095,
+        "repository": "web-app",
+        "pullRequest": "1306",
+        "checkedAt": "2026-02-16",
+        "status": "pass"
+      },
+      {
+        "checkId": 1096,
+        "repository": "billing-service",
+        "pullRequest": "1313",
+        "checkedAt": "2026-02-16",
+        "status": "pass"
+      },
+      {
+        "checkId": 1097,
+        "repository": "web-app",
+        "pullRequest": "1323",
+        "checkedAt": "2026-02-16",
+        "status": "pass"
+      },
+      {
+        "checkId": 1098,
+        "repository": "billing-service",
+        "pullRequest": "1328",
+        "checkedAt": "2026-02-16",
+        "status": "pass"
+      },
+      {
+        "checkId": 1099,
+        "repository": "web-app",
+        "pullRequest": "1342",
+        "checkedAt": "2026-02-16",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 56.9,
+            "files": [
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "28-29,61-67"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "202-205,223-227"
+              },
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "262-267,277-279,316-321"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "196-201"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1100,
+        "repository": "billing-service",
+        "pullRequest": "1241",
+        "checkedAt": "2026-02-17",
+        "status": "pass"
+      },
+      {
+        "checkId": 1101,
+        "repository": "web-app",
+        "pullRequest": "1276",
+        "checkedAt": "2026-02-17",
+        "status": "pass"
+      },
+      {
+        "checkId": 1102,
+        "repository": "web-app",
+        "pullRequest": "1304",
+        "checkedAt": "2026-02-17",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 88.1,
+            "files": [
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "73-78,119-120"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1103,
+        "repository": "web-app",
+        "pullRequest": "1384",
+        "checkedAt": "2026-02-17",
+        "status": "pass"
+      },
+      {
+        "checkId": 1104,
+        "repository": "billing-service",
+        "pullRequest": "1387",
+        "checkedAt": "2026-02-17",
+        "status": "pass"
+      },
+      {
+        "checkId": 1105,
+        "repository": "web-app",
+        "pullRequest": "1305",
+        "checkedAt": "2026-02-18",
+        "status": "pass"
+      },
+      {
+        "checkId": 1106,
+        "repository": "web-app",
+        "pullRequest": "1315",
+        "checkedAt": "2026-02-18",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 77.0,
+            "files": [
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "155-158"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1107,
+        "repository": "billing-service",
+        "pullRequest": "1244",
+        "checkedAt": "2026-02-19",
+        "status": "timeout"
+      },
+      {
+        "checkId": 1108,
+        "repository": "web-app",
+        "pullRequest": "1270",
+        "checkedAt": "2026-02-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1109,
+        "repository": "web-app",
+        "pullRequest": "1292",
+        "checkedAt": "2026-02-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1110,
+        "repository": "web-app",
+        "pullRequest": "1317",
+        "checkedAt": "2026-02-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1111,
+        "repository": "web-app",
+        "pullRequest": "1331",
+        "checkedAt": "2026-02-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1112,
+        "repository": "web-app",
+        "pullRequest": "1358",
+        "checkedAt": "2026-02-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1113,
+        "repository": "billing-service",
+        "pullRequest": "1365",
+        "checkedAt": "2026-02-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1114,
+        "repository": "billing-service",
+        "pullRequest": "1370",
+        "checkedAt": "2026-02-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1115,
+        "repository": "web-app",
+        "pullRequest": "1392",
+        "checkedAt": "2026-02-19",
+        "status": "pass"
+      },
+      {
+        "checkId": 1116,
+        "repository": "web-app",
+        "pullRequest": "1261",
+        "checkedAt": "2026-02-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1117,
+        "repository": "web-app",
+        "pullRequest": "1285",
+        "checkedAt": "2026-02-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1118,
+        "repository": "web-app",
+        "pullRequest": "1286",
+        "checkedAt": "2026-02-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1119,
+        "repository": "web-app",
+        "pullRequest": "1300",
+        "checkedAt": "2026-02-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1120,
+        "repository": "billing-service",
+        "pullRequest": "1316",
+        "checkedAt": "2026-02-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1121,
+        "repository": "web-app",
+        "pullRequest": "1318",
+        "checkedAt": "2026-02-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1122,
+        "repository": "web-app",
+        "pullRequest": "1319",
+        "checkedAt": "2026-02-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1123,
+        "repository": "billing-service",
+        "pullRequest": "1322",
+        "checkedAt": "2026-02-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1124,
+        "repository": "web-app",
+        "pullRequest": "1336",
+        "checkedAt": "2026-02-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1125,
+        "repository": "web-app",
+        "pullRequest": "1344",
+        "checkedAt": "2026-02-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1126,
+        "repository": "web-app",
+        "pullRequest": "1355",
+        "checkedAt": "2026-02-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1127,
+        "repository": "web-app",
+        "pullRequest": "1375",
+        "checkedAt": "2026-02-20",
+        "status": "pass"
+      },
+      {
+        "checkId": 1128,
+        "repository": "billing-service",
+        "pullRequest": "1309",
+        "checkedAt": "2026-02-23",
+        "status": "pass"
+      },
+      {
+        "checkId": 1129,
+        "repository": "web-app",
+        "pullRequest": "1314",
+        "checkedAt": "2026-02-23",
+        "status": "pass"
+      },
+      {
+        "checkId": 1130,
+        "repository": "billing-service",
+        "pullRequest": "1324",
+        "checkedAt": "2026-02-23",
+        "status": "pass"
+      },
+      {
+        "checkId": 1131,
+        "repository": "billing-service",
+        "pullRequest": "1369",
+        "checkedAt": "2026-02-23",
+        "status": "pass"
+      },
+      {
+        "checkId": 1132,
+        "repository": "billing-service",
+        "pullRequest": "1325",
+        "checkedAt": "2026-02-24",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 52.3,
+            "files": [
+              {
+                "path": "src/billing/LedgerExport.java",
+                "uncovered": "294-295"
+              },
+              {
+                "path": "src/payments/RefundHandler.java",
+                "uncovered": "137-142,160"
+              },
+              {
+                "path": "src/billing/TaxRules.java",
+                "uncovered": "243-247,281-284"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1133,
+        "repository": "web-app",
+        "pullRequest": "1357",
+        "checkedAt": "2026-02-24",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 60.8,
+            "files": [
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "214-220,251-255"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "303-306,325-327,359-362"
+              },
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "45-50,80-85"
+              },
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "102-106,145"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1134,
+        "repository": "billing-service",
+        "pullRequest": "1382",
+        "checkedAt": "2026-02-24",
+        "status": "pass"
+      },
+      {
+        "checkId": 1135,
+        "repository": "web-app",
+        "pullRequest": "1385",
+        "checkedAt": "2026-02-24",
+        "status": "pass"
+      },
+      {
+        "checkId": 1136,
+        "repository": "web-app",
+        "pullRequest": "1250",
+        "checkedAt": "2026-02-25",
+        "status": "pass"
+      },
+      {
+        "checkId": 1137,
+        "repository": "web-app",
+        "pullRequest": "1272",
+        "checkedAt": "2026-02-25",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 49.0,
+            "files": [
+              {
+                "path": "src/routes/checkout/Summary.tsx",
+                "uncovered": "206-208"
+              },
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "199-205,236-238"
+              },
+              {
+                "path": "src/components/DataGrid.tsx",
+                "uncovered": "52-57,96"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "193-199"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1138,
+        "repository": "web-app",
+        "pullRequest": "1283",
+        "checkedAt": "2026-02-25",
+        "status": "pass"
+      },
+      {
+        "checkId": 1139,
+        "repository": "billing-service",
+        "pullRequest": "1333",
+        "checkedAt": "2026-02-25",
+        "status": "timeout"
+      },
+      {
+        "checkId": 1140,
+        "repository": "web-app",
+        "pullRequest": "1361",
+        "checkedAt": "2026-02-25",
+        "status": "timeout"
+      },
+      {
+        "checkId": 1141,
+        "repository": "billing-service",
+        "pullRequest": "1281",
+        "checkedAt": "2026-02-26",
+        "status": "pass"
+      },
+      {
+        "checkId": 1142,
+        "repository": "web-app",
+        "pullRequest": "1296",
+        "checkedAt": "2026-02-26",
+        "status": "pass"
+      },
+      {
+        "checkId": 1143,
+        "repository": "web-app",
+        "pullRequest": "1352",
+        "checkedAt": "2026-02-26",
+        "status": "pass"
+      },
+      {
+        "checkId": 1144,
+        "repository": "web-app",
+        "pullRequest": "1388",
+        "checkedAt": "2026-02-26",
+        "status": "pass"
+      },
+      {
+        "checkId": 1145,
+        "repository": "web-app",
+        "pullRequest": "1254",
+        "checkedAt": "2026-02-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1146,
+        "repository": "web-app",
+        "pullRequest": "1256",
+        "checkedAt": "2026-02-27",
+        "status": "fail",
+        "gates": [
+          {
+            "name": "New & Changed Code Coverage",
+            "status": "fail",
+            "threshold": 90,
+            "measured": 48.8,
+            "files": [
+              {
+                "path": "src/state/cartStore.ts",
+                "uncovered": "236-240"
+              },
+              {
+                "path": "src/routes/settings/Profile.tsx",
+                "uncovered": "87"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkId": 1147,
+        "repository": "web-app",
+        "pullRequest": "1260",
+        "checkedAt": "2026-02-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1148,
+        "repository": "billing-service",
+        "pullRequest": "1265",
+        "checkedAt": "2026-02-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1149,
+        "repository": "web-app",
+        "pullRequest": "1273",
+        "checkedAt": "2026-02-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1150,
+        "repository": "web-app",
+        "pullRequest": "1275",
+        "checkedAt": "2026-02-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1151,
+        "repository": "web-app",
+        "pullRequest": "1282",
+        "checkedAt": "2026-02-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1152,
+        "repository": "billing-service",
+        "pullRequest": "1294",
+        "checkedAt": "2026-02-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1153,
+        "repository": "web-app",
+        "pullRequest": "1320",
+        "checkedAt": "2026-02-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1154,
+        "repository": "web-app",
+        "pullRequest": "1350",
+        "checkedAt": "2026-02-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1155,
+        "repository": "web-app",
+        "pullRequest": "1351",
+        "checkedAt": "2026-02-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1156,
+        "repository": "web-app",
+        "pullRequest": "1367",
+        "checkedAt": "2026-02-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1157,
+        "repository": "web-app",
+        "pullRequest": "1368",
+        "checkedAt": "2026-02-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1158,
+        "repository": "web-app",
+        "pullRequest": "1378",
+        "checkedAt": "2026-02-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1159,
+        "repository": "billing-service",
+        "pullRequest": "1383",
+        "checkedAt": "2026-02-27",
+        "status": "pass"
+      },
+      {
+        "checkId": 1160,
+        "repository": "billing-service",
+        "pullRequest": "1397",
+        "checkedAt": "2026-02-27",
+        "status": "pass"
+      }
+    ]
+  },
   "bots": [
     "ci-bot[bot]"
   ],
   "notes": [
-    "Developer B appears under two author names, a display name and a login; they are merged here."
+    "Developer B appears under two author names, a display name and a login; they are merged here.",
+    "Only the New & Changed Code Coverage gate is enabled."
   ]
 }
