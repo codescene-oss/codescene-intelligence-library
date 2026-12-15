@@ -10,6 +10,7 @@ Keep this file in your own workspace (for example `codescene/projects/{{project-
 | Display name | {{display-name}} |
 | Days | {{days}} |
 | Stable band | {{stable-band}} |
+| Coverage check | {{coverage-check}} |
 
 ## Author names
 
@@ -18,6 +19,7 @@ Keep this file in your own workspace (for example `codescene/projects/{{project-
 | {{display-name}} | {{alias}}, {{alias}} |
 
 - Bots and automation accounts: {{bots}}
+- Coverage gates that are disabled, and why: {{disabled-gates}}
 - Developer names shown in the report, and who approved sharing them: {{name-decision}}
 
 ## Observations

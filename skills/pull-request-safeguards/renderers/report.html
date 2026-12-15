@@ -61,7 +61,7 @@
   .tertiary { color: var(--text-3); }
   .intro { background: var(--brand-tint); border-left: 3px solid var(--primary); border-radius: 4px; padding: 12px 16px; }
   .intro strong { color: var(--primary); display: block; margin-bottom: 4px; }
-  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
   .kpi { border: 1px solid var(--stroke-2); border-radius: 6px; padding: 12px 14px; }
   .kpi .value { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--navy); }
   .kpi .value .of { font-size: 14px; font-weight: 600; color: var(--text-3); }
@@ -120,6 +120,19 @@
   .status.maintained { background: var(--plan-tint); color: var(--healthy-ink); }
   .status.improved { background: var(--healthy-ink); color: var(--bg); }
   .status.declined { background: var(--address-tint); color: var(--unhealthy-ink); }
+  .status.pass { background: var(--plan-tint); color: var(--healthy-ink); }
+  .status.fail { background: var(--address-tint); color: var(--unhealthy-ink); }
+  .status.timeout, .status.pending, .status.cancelled { background: var(--stroke-3); color: var(--text-2); }
+  .crosstab td.num { min-width: 90px; }
+  .callout { border-left: 3px solid var(--problematic-ink); background: color-mix(in srgb, var(--problematic) 22%, transparent); border-radius: 4px; padding: 10px 14px; }
+  .setup { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .setup .card { border: 1px solid var(--stroke-2); border-radius: 6px; padding: 12px 14px; }
+  .setup .card.off { border-style: dashed; border-color: var(--problematic-ink); }
+  .setup .card .state { font-size: 18px; font-weight: 700; }
+  .steps { margin: 0; padding-left: 20px; }
+  .steps li { margin: 4px 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--stroke-3); border-radius: 3px; padding: 1px 4px; }
+  .callout strong.big { font-size: 20px; color: var(--problematic-ink); margin-right: 6px; }
   td.zero { color: var(--text-3); }
   td.bad { color: var(--unhealthy-ink); font-weight: 600; }
   td.good { color: var(--healthy-ink); font-weight: 600; }
@@ -194,6 +207,26 @@
     });
     return s;
   }
+  // Coverage checks, matched to pull requests by repository and id. Absent when the project hasn't enabled them.
+  const coverage = report.coverage || null;
+  const covEnabled = coverage ? coverage.enabled !== false : false;
+  const covChecks = covEnabled ? coverage.checks || [] : [];
+  const covKey = (repo, id) => `${repo}#${id}`;
+  const covByPr = new Map(covChecks.map((c) => [covKey(c.repository, c.pullRequest), c]));
+  const covOf = (p) => covByPr.get(covKey(p.repository, p.id)) || null;
+  const prByKey = new Map(prs.map((p) => [covKey(p.repository, p.id), p]));
+  function summariseCoverage(list) {
+    const s = { checks: list.length, pass: 0, fail: 0, pending: 0, timeout: 0, cancelled: 0 };
+    list.forEach((c) => { s[c.status]++; });
+    s.decided = s.pass + s.fail;
+    return s;
+  }
+  const covCur = covEnabled ? summariseCoverage(covChecks) : null;
+  // off: the project hasn't enabled the check. silent: it is enabled, but no build posted coverage results, so nothing was judged.
+  const covState = !coverage ? null : !covEnabled ? "off" : covCur.decided ? "on" : covCur.timeout ? "silent" : "none";
+  const covBefore = coverage?.previous && report.previous ? summariseCoverage(coverage.previous) : null;
+  const failedGate = (c) => (c.gates || []).find((g) => g.status === "fail") || null;
+
   const cur = summarise(prs);
   const before = prev ? summarise(prev.pullRequests || []) : null;
 
@@ -229,6 +262,17 @@
       ${k(`<span style="color:var(--healthy-ink)">${kept == null ? "–" : kept + "%"}</span>`, "Maintained Code Health",
         !cur.measured ? "no impact data" : cur.declined ? `${plural(cur.declined, "pull request")} declined` : "none declined",
         delta(kept, keptBefore, true, true))}
+      ${covState === "off" || covState === "silent" ? k(`<span style="color:var(--problematic-ink)">${covState === "off" ? "Off" : "No results"}</span>`, "Coverage check",
+        covState === "off" ? "not enabled for this project" : `${plural(covCur.timeout, "check")} timed out`, "") : ""}
+      ${covState === "on" ? (() => {
+        const share = pct(covCur.pass, covCur.decided), shareBefore = covBefore ? pct(covBefore.pass, covBefore.decided) : null;
+        const other = covCur.pending + covCur.cancelled;
+        return k(`<span style="color:${covCur.fail ? "var(--unhealthy-ink)" : "var(--healthy-ink)"}">${share == null ? "–" : share + "%"}</span>`,
+          "Passed the coverage check",
+          (covCur.decided ? `${plural(covCur.fail, "pull request")} failed${other ? `, ${int(other)} pending or cancelled` : ""}` : "no results")
+            + (covCur.timeout ? `</div><div class="detail" style="color:var(--problematic-ink);font-weight:600">${plural(covCur.timeout, "pull request")} ignored coverage` : ""),
+          delta(share, shareBefore, true, true));
+      })() : ""}
     </div>`;
   }
 
@@ -253,8 +297,21 @@
         : `${int(kept)} of ${plural(cur.measured, "measured pull request")} kept Code Health stable or better${cur.improved ? `, ${int(cur.improved)} of them improving it` : ""};
           <strong style="color:var(--unhealthy-ink)">${int(cur.declined)} lowered it.</strong>`);
     }
+    if (covState === "off") parts.push(`<strong style="color:var(--problematic-ink)">No pull request was checked for test coverage: the coverage check isn't enabled.</strong>`);
+    if (covState === "silent") parts.push(`<strong style="color:var(--problematic-ink)">The coverage check is enabled, but no build posted coverage results, so no pull request was checked for tests.</strong>`);
+    if (covState === "on") {
+      parts.push(covCur.fail
+        ? `The code coverage check passed on ${int(covCur.pass)} of ${plural(covCur.decided, "pull request")};
+          <strong style="color:var(--unhealthy-ink)">${int(covCur.fail)} lacked tests for new or changed code.</strong>`
+        : `Every one of the ${plural(covCur.decided, "pull request")} with a coverage result passed the coverage check.`);
+      if (covCur.timeout) parts.push(`<strong style="color:var(--problematic-ink)">${plural(covCur.timeout, "more pull request", "more pull requests")} ignored coverage:
+        their builds never posted coverage results.</strong>`);
+    }
     return `<p class="headline">${parts.join(" ")}</p>`;
   }
+
+  // Label every week on short ranges, and about a dozen weeks on long ones, so the dates don't overlap.
+  const labelEvery = (n) => Math.max(1, Math.ceil(n / 13));
 
   // Pull requests per week by status, and findings per week by what happened to them.
   function weeklyChart() {
@@ -312,7 +369,7 @@
         if (hd > 0) svg += `<rect x="${x}" y="${mid3}" width="${bw}" height="${hd}" fill="var(--unhealthy-ink)"/><text class="value" x="${cx}" y="${mid3 + hd + 12}" text-anchor="middle">${w.declined}</text>`;
         if (w.measured && !hu && !hd) svg += `<text x="${cx}" y="${mid3 - 5}" text-anchor="middle">all maintained</text>`;
       }
-      svg += `<text x="${cx}" y="${axis + 16}" text-anchor="middle">${shortDate(Math.max(w.t, start))}</text>`;
+      if (i % labelEvery(weeks.length) === 0) svg += `<text x="${cx}" y="${axis + 16}" text-anchor="middle">${shortDate(Math.max(w.t, start))}</text>`;
       svg += `</g>`;
     });
     weeklyData = weeks.map((w) => ({ ...w, from: Math.max(w.t, start), to: Math.min(w.t + 6 * 86400000, end) }));
@@ -342,12 +399,12 @@
       ${row("Improved", int(w.improved), w.improved ? "var(--healthy-ink)" : "")}
       ${row("Declined", int(w.declined), w.declined ? "var(--unhealthy-ink)" : "")}` : ""}`;
   }
-  function wireWeeklyTooltip() {
-    const chart = document.getElementById("weekly"), tip = chart?.querySelector(".tooltip");
+  function wireWeeklyTooltip(id = "weekly", data = weeklyData, render = weekTooltip) {
+    const chart = document.getElementById(id), tip = chart?.querySelector(".tooltip");
     if (!chart || !tip) return;
     chart.querySelectorAll("g.week").forEach((g) => {
-      const w = weeklyData[Number(g.dataset.week)];
-      g.addEventListener("mouseenter", () => { tip.innerHTML = weekTooltip(w); tip.style.display = "block"; g.classList.add("hover"); });
+      const w = data[Number(g.dataset.week)];
+      g.addEventListener("mouseenter", () => { tip.innerHTML = render(w); tip.style.display = "block"; g.classList.add("hover"); });
       g.addEventListener("mouseleave", () => { tip.style.display = "none"; g.classList.remove("hover"); });
       g.addEventListener("mousemove", (e) => {
         const box = chart.getBoundingClientRect();
@@ -386,7 +443,8 @@
   const botPrs = new Map();
   prs.forEach((p) => p.authors.forEach((a) => {
     const target = bots.has(a) ? botPrs : people;
-    const r = target.get(a) || { name: a, prs: 0, withFindings: 0, detected: 0, fixed: 0, ignored: 0, suppressed: 0, unresolved: 0, improved: 0, declined: 0 };
+    const r = target.get(a) || { name: a, prs: 0, withFindings: 0, detected: 0, fixed: 0, ignored: 0, suppressed: 0, unresolved: 0, improved: 0, declined: 0, covFailed: 0 };
+    if (covOf(p)?.status === "fail") r.covFailed++;
     const i = impact(p);
     if (i === "improved" || i === "declined") r[i]++;
     r.prs++; if (p.detected > 0) r.withFindings++; if (p.status === "unresolved") r.unresolved++;
@@ -405,6 +463,7 @@
     ...(cur.measured ? [
       { key: "improved", label: "Improved PRs", num: true, cell: (r) => numCell(r.improved, "good") },
       { key: "declined", label: "Declined PRs", num: true, cell: (r) => numCell(r.declined, "bad") }] : []),
+    ...(covState === "on" ? [{ key: "covFailed", label: "Failed coverage", num: true, cell: (r) => numCell(r.covFailed, "bad") }] : []),
   ];
   function developersSection() {
     if (!people.size) return `<p class="secondary">No pull requests by developers in this range.</p>`;
@@ -438,11 +497,179 @@
           const name = l.file.split("/").pop();
           return `<td style="white-space:nowrap" title="${escapeHtml(l.file)}"><strong style="color:${l.score < 9 ? "var(--unhealthy-ink)" : l.score < 9.5 ? "var(--problematic-ink)" : "var(--healthy-ink)"}">${score(l.score)}</strong> ${escapeHtml(name)}</td>`; } }] : []),
   ];
+  function coverageCell(c) {
+    if (!c) return `<td><span class="tertiary small">no check</span></td>`;
+    const g = failedGate(c);
+    const label = { pass: "Passed", fail: "Failed", pending: "Pending", timeout: "Ignored", cancelled: "Cancelled" }[c.status];
+    return `<td style="white-space:nowrap"><span class="status ${c.status}">${label}</span>${g ? ` <span class="small secondary">${g.measured}% of ${g.threshold}%</span>` : ""}</td>`;
+  }
+  const covRank = (c) => (!c ? 0 : { fail: 4, timeout: 2, pending: 2, cancelled: 1, pass: 0 }[c.status] * 1000 + (c.status === "fail" ? 100 - (failedGate(c)?.measured ?? 0) : 0));
+  if (covEnabled && covCur.checks) prColumns.push({ key: "coverage", label: "Coverage", sort: (r) => covRank(covOf(r)), cell: (r) => coverageCell(covOf(r)) });
+
   // Only pull requests that merged with a finding left in the code: ignored (unresolved) or suppressed.
   const flagged = prs.filter((p) => p.status === "unresolved" || p.suppressed > 0);
   function pullRequestsSection() {
     if (!flagged.length) return `<p class="empty">No pull request merged with an ignored or suppressed finding in this range.</p>`;
     return sortableTable("pull-requests", prColumns, flagged, "status");
+  }
+
+  // Coverage checks per week, how they line up with the Code Health review, and the checks that failed.
+  function coverageWeekly() {
+    const start = day(report.range.from), end = day(report.range.to);
+    const monday = (t) => t - ((new Date(t).getUTCDay() + 6) % 7) * 86400000;
+    const weeks = [];
+    for (let t = monday(start); t <= end; t += 7 * 86400000) weeks.push({ t, pass: 0, fail: 0, timeout: 0, other: 0, people: new Set(), bots: 0, unmatched: 0, measured: [] });
+    covChecks.forEach((c) => {
+      const w = weeks.find((x) => day(c.checkedAt) >= x.t && day(c.checkedAt) < x.t + 7 * 86400000);
+      if (!w) return;
+      w[["pass", "fail", "timeout"].includes(c.status) ? c.status : "other"]++;
+      const g = failedGate(c);
+      if (g) w.measured.push(g.measured);
+      const p = prByKey.get(covKey(c.repository, c.pullRequest));
+      if (!p) w.unmatched++;
+      else p.authors.forEach((a) => (bots.has(a) ? w.bots++ : w.people.add(a)));
+    });
+    const W = 1000, left = 44, right = 12, slot = (W - left - right) / weeks.length, bw = Math.min(56, slot * 0.6), top = 22, h = 110, H = top + h + 34;
+    const max = Math.max(1, ...weeks.map((w) => w.pass + w.fail + w.timeout + w.other));
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Coverage checks per week"><text class="label" x="0" y="12">Coverage checks</text>`;
+    svg += `<line x1="${left}" x2="${W - right}" y1="${top + h}" y2="${top + h}" stroke="var(--stroke-2)"/>`;
+    weeks.forEach((w, i) => {
+      const cx = left + i * slot + slot / 2, x = cx - bw / 2;
+      svg += `<g class="week" data-week="${i}"><rect class="hit" x="${left + i * slot}" y="0" width="${slot}" height="${H}" rx="4"/>`;
+      let y = top + h;
+      [["pass", "var(--healthy-ink)"], ["other", "var(--stroke-2)"], ["timeout", "var(--problematic)"], ["fail", "var(--unhealthy-ink)"]].forEach(([key, fill]) => {
+        const bh = (w[key] / max) * h;
+        if (bh > 0) { y -= bh; svg += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" fill="${fill}"/>`; }
+      });
+      const total = w.pass + w.fail + w.timeout + w.other;
+      if (total) svg += `<text class="value" x="${cx}" y="${y - 5}" text-anchor="middle">${w.fail ? `${w.fail} of ${total}` : total}</text>`;
+      svg += `${i % labelEvery(weeks.length) === 0 ? `<text x="${cx}" y="${top + h + 16}" text-anchor="middle">${shortDate(Math.max(w.t, start))}</text>` : ""}</g>`;
+    });
+    coverageWeeklyData = weeks.map((w) => ({ ...w, from: Math.max(w.t, start), to: Math.min(w.t + 6 * 86400000, end) }));
+    return svg + `</svg>`;
+  }
+  let coverageWeeklyData = [];
+
+  // Popup with a week's coverage checks, shown while hovering its column.
+  function coverageWeekTooltip(w) {
+    const total = w.pass + w.fail + w.timeout + w.other;
+    const row = (label, value, colour) => `<div class="row"><span>${label}</span><strong${colour ? ` style="color:${colour}"` : ""}>${value}</strong></div>`;
+    const head = `<div class="name">${shortDate(w.from)} – ${shortDate(w.to)}</div>`;
+    if (!total) return head + `<div class="sub">No coverage checks</div>`;
+    const sorted = [...w.measured].sort((a, b) => a - b);
+    const median = sorted.length ? (sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2) : null;
+    return head + `<div class="sub">${plural(w.people.size, "developer")}${w.bots ? `, plus ${plural(w.bots, "bot pull request")}` : ""}${w.unmatched ? `, ${int(w.unmatched)} not in the Code Health data` : ""}</div>
+      ${row("Pull requests checked", int(total))}
+      ${row("Passed", int(w.pass), w.pass ? "var(--healthy-ink)" : "")}
+      ${row("Failed", int(w.fail), w.fail ? "var(--unhealthy-ink)" : "")}
+      ${row("Ignored coverage", int(w.timeout), w.timeout ? "var(--problematic-ink)" : "")}
+      ${w.other ? row("Pending or cancelled", int(w.other)) : ""}
+      ${w.pass + w.fail ? row("Pass rate", `${pct(w.pass, w.pass + w.fail)}%`) : ""}
+      ${median != null ? `<div class="sub" style="margin:6px 0 2px">Failed checks</div>
+      ${row("Median coverage", `${Math.round(median * 10) / 10}%`, "var(--unhealthy-ink)")}
+      ${row("Lowest coverage", `${sorted[0]}%`, "var(--unhealthy-ink)")}` : ""}`;
+  }
+
+  // Each pull request with both a Code Health review and a coverage result, by what each check found.
+  function crosstab() {
+    const rows = [["no-issues", "No Code Health issues"], ["resolved", "Findings fixed"], ["unresolved", "Merged with ignored findings"]];
+    const cell = (status, cov) => prs.filter((p) => p.status === status && (covOf(p)?.status === cov
+      || (cov === "none" && !["pass", "fail", "timeout"].includes(covOf(p)?.status)))).length;
+    const declinedFailed = prs.filter((p) => impact(p) === "declined" && covOf(p)?.status === "fail").length;
+    const body = rows.map(([key, label]) => `<tr><td class="name">${label}</td>${numCell(cell(key, "pass"), "good")}${numCell(cell(key, "fail"), "bad")}${numCell(cell(key, "timeout"), "bad")}${numCell(cell(key, "none"))}</tr>`).join("");
+    const unmatched = covChecks.filter((c) => !prByKey.has(covKey(c.repository, c.pullRequest))).length;
+    return `<div class="table-wrap"><table class="data crosstab"><thead><tr><th>Code Health review</th><th class="num">Coverage passed</th><th class="num">Coverage failed</th><th class="num">Ignored coverage</th><th class="num">No coverage result</th></tr></thead>
+      <tbody>${body}</tbody></table></div>
+      <p class="small tertiary">${declinedFailed ? `<strong style="color:var(--unhealthy-ink)">${plural(declinedFailed, "pull request")} both lowered Code Health and failed the coverage check.</strong> ` : ""}
+        Ignored coverage: the build posted no coverage results before the check timed out. No coverage result: no check, or one that is pending or was cancelled.${unmatched ? ` ${plural(unmatched, "coverage check")} belong to pull requests that aren't in the Code Health data yet, usually because they came after the latest analysis; they count in the tile and the weekly chart only.` : ""}</p>`;
+  }
+
+  const failedChecks = covChecks.filter((c) => c.status === "fail");
+  const covColumns = [
+    { key: "pullRequest", label: "Pull request", sort: (r) => Number(r.pullRequest) || 0, cell: (r) => `<td class="name">#${escapeHtml(r.pullRequest)}</td>` },
+    ...(multiRepo ? [{ key: "repository", label: "Repository", cell: (r) => `<td>${escapeHtml(r.repository)}</td>` }] : []),
+    { key: "checkedAt", label: "Checked", cell: (r) => `<td>${shortDate(r.checkedAt)}</td>` },
+    { key: "authors", label: "Authors", sort: (r) => (prByKey.get(covKey(r.repository, r.pullRequest))?.authors || []).join(", "),
+      cell: (r) => { const p = prByKey.get(covKey(r.repository, r.pullRequest)); return p ? `<td>${p.authors.map(escapeHtml).join(", ")}</td>` : `<td class="zero">no Code Health data</td>`; } },
+    { key: "measured", label: "Covered", num: true, sort: (r) => -(failedGate(r)?.measured ?? 0),
+      cell: (r) => { const g = failedGate(r); return g ? `<td class="num bad" title="${escapeHtml(g.name)}">${g.measured}% <span class="tertiary">of ${g.threshold}%</span></td>` : `<td class="zero">–</td>`; } },
+    { key: "files", label: "Files below the gate", sort: (r) => (failedGate(r)?.files || []).length,
+      cell: (r) => { const f = failedGate(r)?.files || []; if (!f.length) return `<td class="zero">–</td>`;
+        const tip = f.map((x) => `${x.path}${x.uncovered ? ` (uncovered: ${x.uncovered})` : ""}`).join("\n");
+        return `<td title="${escapeHtml(tip)}" style="white-space:nowrap">${escapeHtml(f[0].path.split("/").pop())}${f.length > 1 ? ` <span class="tertiary">+${f.length - 1} more</span>` : ""}</td>`; } },
+    { key: "review", label: "Code Health review", sort: (r) => { const p = prByKey.get(covKey(r.repository, r.pullRequest)); return p ? ({ unresolved: 3, resolved: 1, "no-issues": 0 })[p.status] * 10 + ({ declined: 3, maintained: 1, improved: 0 }[impact(p)] ?? 0) : -1; },
+      cell: (r) => { const p = prByKey.get(covKey(r.repository, r.pullRequest)); if (!p) return `<td class="zero">–</td>`;
+        const i = impact(p), s = p.status === "no-issues" ? "No issues" : p.status === "resolved" ? "Resolved" : "Unresolved";
+        return `<td style="white-space:nowrap"><span class="status ${p.status}">${s}</span>${i ? ` <span class="status ${i}">${impactLabel[i]}</span>` : ""}</td>`; } },
+  ];
+  // Pull requests whose builds never posted coverage results: the check timed out, so the gate never judged them.
+  const ignoredChecks = covChecks.filter((c) => c.status === "timeout").sort((a, b) => day(b.checkedAt) - day(a.checkedAt));
+  function ignoredCallout() {
+    if (!ignoredChecks.length) return "";
+    const item = (c) => { const p = prByKey.get(covKey(c.repository, c.pullRequest));
+      return `<strong>#${escapeHtml(c.pullRequest)}</strong>${multiRepo ? ` in ${escapeHtml(c.repository)}` : ""} (${shortDate(c.checkedAt)}${p ? `, ${p.authors.map(escapeHtml).join(", ")}` : ""})`; };
+    return `<div class="callout"><p><strong class="big">${int(ignoredChecks.length)}</strong><strong>${ignoredChecks.length === 1 ? "pull request ignored" : "pull requests ignored"} coverage.</strong>
+      ${pct(ignoredChecks.length, covCur.checks)}% of the checked pull requests. Their builds never posted coverage results, so the check timed out and
+      the gate never judged them: nobody knows whether their new code is tested.</p>
+      <p class="small secondary" style="margin-top:6px">${ignoredChecks.map(item).join(", ")}.</p></div>`;
+  }
+  // Shown instead of the coverage results when the check is off or never got results: what it would add and how to turn it on.
+  function coverageSetupSection() {
+    const reviewed = cur.prs, caught = cur.withFindings;
+    const off = covState === "off";
+    const timedOut = off ? [] : covChecks.filter((c) => c.status === "timeout").sort((a, b) => day(b.checkedAt) - day(a.checkedAt));
+    const card = (cls, title, state, colour, detail) => `<div class="card ${cls}"><div class="small secondary">${title}</div>
+      <div class="state" style="color:${colour}">${state}</div><div class="small tertiary">${detail}</div></div>`;
+    return `<section>
+      <div class="eyebrow">Expand the safeguards</div>
+      <h2>${off ? "Add a test coverage check to your pull requests" : "Your coverage check is on, but it never gets results"}</h2>
+      <p>${reviewed ? `CodeScene reviewed <strong>${plural(reviewed, "pull request")}</strong> for Code Health in ${span(report.range)}${caught ? ` and caught issues in ${int(caught)}` : ""}.` : ""}
+        ${off ? `None of them was checked for tests.` : `None of them was checked for tests: every coverage check timed out because the build never posted coverage results.`}
+        Healthy code without tests is still risky to change. A coverage check closes that gap on the same pull requests.</p>
+      <div class="setup">
+        ${card("", "Code Health review", "On", "var(--healthy-ink)", reviewed ? `${plural(reviewed, "pull request")} reviewed` : "no pull requests in this range")}
+        ${card("off", "Test coverage check", off ? "Not enabled" : "No results", "var(--problematic-ink)", off ? "no pull request checked" : `${plural(timedOut.length, "check")} timed out`)}
+      </div>
+      <h2 style="margin-top:8px">What the coverage check adds</h2>
+      <ul class="steps">
+        <li><strong>Tests for the code that changes.</strong> The gate measures the coverage of new and changed lines only, so untested legacy code doesn't block a pull request.</li>
+        <li><strong>Exact lines to cover.</strong> A failed check names the files and the uncovered lines, right in the pull request.</li>
+        <li><strong>One view of quality.</strong> This report then shows Code Health and coverage side by side, per pull request and per developer.</li>
+      </ul>
+      <h2 style="margin-top:8px">${off ? "How to turn it on" : "How to get results"}</h2>
+      <ol class="steps">
+        ${off ? `<li>Enable the code coverage check for pull requests in the project's pull request integration settings in CodeScene.</li>` : ""}
+        <li>Run <code>cs-coverage check</code> in the pull request build${off ? "" : ", after the tests, so the build posts its coverage results"}.</li>
+        ${off ? "" : `<li>Make sure the build posts its results before the check times out. Pull requests whose check timed out: ${timedOut.map((c) =>
+          `<strong>#${escapeHtml(c.pullRequest)}</strong> (${shortDate(c.checkedAt)})`).join(", ")}.</li>`}
+        <li>Run this report again: it will show which pull requests passed or failed the coverage gate.</li>
+      </ol>
+    </section>`;
+  }
+  function coverageSection() {
+    if (covState === "off" || covState === "silent") return coverageSetupSection();
+    if (!covCur) return "";
+    if (!covCur.checks) return `<section><h2>Test coverage</h2><p class="secondary">No coverage checks were made in ${span(report.range)}.</p></section>`;
+    return `<section>
+      <h2>Test coverage of new and changed code</h2>
+      <p class="small secondary">CodeScene's coverage check compares the test coverage of each pull request's new and changed code with the project's gates.
+        It complements the Code Health review: one asks whether the code is healthy, the other whether it is tested.</p>
+      <div class="legend">
+        <span><span class="swatch" style="background:var(--healthy-ink)"></span>Passed</span>
+        <span><span class="swatch" style="background:var(--unhealthy-ink)"></span>Failed</span>
+        <span><span class="swatch" style="background:var(--problematic)"></span>Ignored coverage: no results posted</span>
+        <span><span class="swatch" style="background:var(--stroke-2)"></span>Pending or cancelled</span>
+      </div>
+      ${ignoredCallout()}
+      <p class="small secondary">Hover a week for its numbers.</p>
+      <div class="chart" id="coverage-weekly">${coverageWeekly()}<div class="tooltip"></div></div>
+      <h2 style="margin-top:12px">Code Health and coverage together</h2>
+      <p class="small secondary">Pull requests by what the Code Health review found and how the coverage check ended.</p>
+      ${crosstab()}
+      <h2 style="margin-top:12px">Pull requests that failed the coverage check</h2>
+      <p class="small secondary">The lowest coverage first. Files below the gate are the worst offenders the check reports, at most five; hover them for their paths and uncovered lines.</p>
+      ${failedChecks.length ? sortableTable("coverage-failed", covColumns, failedChecks, "measured") : `<p class="empty">No pull request failed the coverage check in this range.</p>`}
+    </section>`;
   }
 
   function repositoriesSection() {
@@ -504,6 +731,8 @@
       ${pullRequestsSection()}
     </section>
 
+    ${coverageSection()}
+
     ${repositoriesSection()}
 
     <section>
@@ -514,6 +743,9 @@
       ${cur.measured ? `<p class="small secondary"><strong>Maintained</strong>: the pull request's Code Health change, weighted by lines of code, was smaller than ${band}
         in either direction. <strong>Improved</strong> and <strong>declined</strong>: larger changes. <strong>Files</strong>: added, modified or deleted.
         <strong>Reviews</strong>: how many times CodeScene analysed the pull request. <strong>Lowest file touched</strong>: its score now, which may predate the pull request.</p>` : ""}
+      ${covCur ? `<p class="small secondary"><strong>Coverage check</strong>: the latest check of each pull request. <strong>Passed</strong> and <strong>failed</strong>
+        compare the coverage of new and changed lines with the gate's threshold; <strong>Ignored coverage</strong>: the check timed out because the build posted no coverage results, so the gate never judged the pull request.
+        <strong>Covered</strong>: the measured coverage of a failed gate against its threshold.</p>` : ""}
       <p class="small secondary">The figures come from the latest analysis, so pull requests after it are missing. Developers are shown by name only.</p>
       ${(report.notes || []).map((n) => `<p class="small secondary"><strong>Note</strong>: ${escapeHtml(n)}</p>`).join("")}
       <p class="small tertiary">Source: ${escapeHtml(report.project.source)}${report.generatedAt ? `, ${escapeHtml(report.generatedAt)}` : ""}.</p>
@@ -521,7 +753,9 @@
 
   fillTable("developers", devColumns, [...people.values()], "prs");
   fillTable("pull-requests", prColumns, flagged, "status");
+  fillTable("coverage-failed", covColumns, failedChecks, "measured");
   wireWeeklyTooltip();
+  wireWeeklyTooltip("coverage-weekly", coverageWeeklyData, coverageWeekTooltip);
 })();
 </script>
 </body>
